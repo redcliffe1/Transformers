@@ -92,7 +92,7 @@ def main():
     cm = os.path.join(SRC, 'CMakeLists.txt')
     s = open(cm).read()
     if 'RECOMP_INCLUDE' not in s:
-        s += '\n# RECOMP_INCLUDE\ntarget_include_directories(core PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/recomp)\n'
+        s += '\n# RECOMP_INCLUDE\ntarget_include_directories(core PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/recomp ${CMAKE_CURRENT_SOURCE_DIR})\n'
         s += 'set_source_files_properties(recomp/arm9_main.c recomp/recomp_table.c PROPERTIES COMPILE_FLAGS "-O1 -w")\n'
         open(cm, 'w').write(s)
         print('patched: melonDS-android-lib/src/CMakeLists.txt (include path)')
